@@ -1,6 +1,8 @@
 """Lazy MLX inference engines, shared by Streamlit sessions."""
 from dataclasses import dataclass
+import json
 import os
+from pathlib import Path
 from threading import Lock
 
 import numpy as np
@@ -62,6 +64,26 @@ class ModelSpec:
     default_max_chars: int
 
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+NARRATORS_MANIFEST = PROJECT_ROOT / "narrators" / "manifest.json"
+
+
+def load_saved_narrators(manifest_path: Path = NARRATORS_MANIFEST) -> dict[str, dict]:
+    """Load saved synthetic reference narrator profiles from narrators/manifest.json."""
+    if not manifest_path.is_file():
+        return {}
+    entries = json.loads(manifest_path.read_text(encoding="utf-8"))
+    result = {}
+    for entry in entries:
+        wav_path = PROJECT_ROOT / entry["wav"]
+        if wav_path.is_file():
+            result[entry["id"]] = {
+                **entry,
+                "wav_path": str(wav_path),
+            }
+    return result
+
+
 MODELS: dict[str, ModelSpec] = {
     "qwen3_voicedesign": ModelSpec(
         key="qwen3_voicedesign",
@@ -70,6 +92,19 @@ MODELS: dict[str, ModelSpec] = {
         license="Apache 2.0",
         voices=tuple(QWEN3_VOICE_PRESETS),
         default_temperature=0.65,
+        default_top_p=0.90,
+        default_top_k=50,
+        default_repetition_penalty=1.05,
+        default_max_tokens=4096,
+        default_max_chars=290,
+    ),
+    "qwen3_base": ModelSpec(
+        key="qwen3_base",
+        label="Qwen3-TTS Base (Reference-Locked, 8-bit)",
+        repo_id="mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit",
+        license="Apache 2.0",
+        voices=tuple(load_saved_narrators().keys()) or ("urban_conversational_long",),
+        default_temperature=0.70,
         default_top_p=0.90,
         default_top_k=50,
         default_repetition_penalty=1.05,
@@ -162,6 +197,8 @@ class NarratorEngine:
         repetition_penalty: float | None = None,
         max_tokens: int | None = None,
         instruct: str | None = None,
+        ref_audio: str | None = None,
+        ref_text: str | None = None,
         exaggeration: float = 0.55,
         cfg_weight: float = 0.50,
         seed: int | None = None,
@@ -213,6 +250,28 @@ class NarratorEngine:
                         text=text,
                         instruct=prompt_instruct,
                         language="English",
+                        temperature=temp,
+                        top_p=tp,
+                        top_k=tk,
+                        repetition_penalty=rep,
+                        max_tokens=mtok,
+                        stream=False,
+                    )
+                    for piece in gen:
+                        audio.append(np.asarray(piece.audio.astype(mx.float32)).reshape(-1).copy())
+
+                elif self.model_key == "qwen3_base":
+                    if not ref_audio or not ref_text:
+                        saved = load_saved_narrators().get(voice)
+                        if not saved:
+                            raise ValueError(f"Saved narrator profile {voice!r} not found in narrators/.")
+                        ref_audio = saved["wav_path"]
+                        ref_text = saved["transcript"]
+                    gen = self._model.generate(
+                        text=text,
+                        ref_audio=str(ref_audio),
+                        ref_text=str(ref_text),
+                        lang_code="English",
                         temperature=temp,
                         top_p=tp,
                         top_k=tk,

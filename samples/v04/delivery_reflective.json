@@ -1,0 +1,18 @@
+{
+  "name": "delivery_reflective",
+  "gen_time_s": 3.63,
+  "audio_duration_s": 5.89,
+  "rtf": 0.615,
+  "peak_rss_gib": 3.33,
+  "mlx_peak_gib": 6.51,
+  "silence": {
+    "total_silence_pct": 16.7,
+    "pause_count_ge_100ms": 3,
+    "mean_pause_ms": 240.0,
+    "max_pause_ms": 520,
+    "peak_dbfs": -2.0
+  },
+  "failures": 0,
+  "ref_id": "urban_conversational_long",
+  "delivery": "reflective"
+}

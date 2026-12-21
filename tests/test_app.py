@@ -64,6 +64,21 @@ class IntegrationTests(unittest.TestCase):
             self.assertEqual(model.generate.call_args.kwargs["exaggeration"], 0.6)
             self.assertEqual(model.generate.call_args.kwargs["cfg_weight"], 0.4)
 
+    def test_qwen3_base_reference_conditioning(self):
+        import mlx.core as mx
+        with patch.object(NarratorEngine, "_load") as load:
+            model = load.return_value
+            model.generate.return_value = [SimpleNamespace(audio=mx.array(tone()))]
+            base = NarratorEngine("qwen3_base")
+            voice = MODELS["qwen3_base"].voices[0]
+            out = base.synthesize("Testing locked identity.", voice, seed=42)
+            np.testing.assert_allclose(out, tone())
+            kwargs = model.generate.call_args.kwargs
+            self.assertIn("ref_audio", kwargs)
+            self.assertIn("ref_text", kwargs)
+            self.assertEqual(kwargs["lang_code"], "English")
+            self.assertNotIn("instruct", kwargs)
+
     def test_ui_preview_and_exports_with_synthetic_audio(self):
         with patch.object(NarratorEngine, "synthesize", return_value=tone()) as synth:
             app = AppTest.from_file(str(APP)).run()

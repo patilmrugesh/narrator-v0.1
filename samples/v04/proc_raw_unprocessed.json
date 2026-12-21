@@ -1,0 +1,18 @@
+{
+  "name": "proc_raw_unprocessed",
+  "gen_time_s": 0.0,
+  "audio_duration_s": 22.75,
+  "rtf": 0.0,
+  "peak_rss_gib": 3.33,
+  "mlx_peak_gib": 7.5,
+  "silence": {
+    "total_silence_pct": 24.2,
+    "pause_count_ge_100ms": 10,
+    "mean_pause_ms": 418.0,
+    "max_pause_ms": 600,
+    "peak_dbfs": -2.0
+  },
+  "failures": 0,
+  "trim_long_silences_ms": null,
+  "balance_loudness": false
+}

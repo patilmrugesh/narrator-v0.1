@@ -1,0 +1,239 @@
+{
+  "load_time_s": 261.29,
+  "results": [
+    {
+      "name": "01_ref_len_short",
+      "gen_time_s": 12.46,
+      "audio_duration_s": 22.3,
+      "rtf": 0.559,
+      "peak_rss_gib": 3.33,
+      "mlx_peak_gib": 7.04,
+      "silence": {
+        "total_silence_pct": 20.3,
+        "pause_count_ge_100ms": 10,
+        "mean_pause_ms": 340.0,
+        "max_pause_ms": 560,
+        "peak_dbfs": -2.0
+      },
+      "failures": 0,
+      "ref_id": "urban_conversational_short",
+      "ref_dur_s": 6.99
+    },
+    {
+      "name": "01_ref_len_long",
+      "gen_time_s": 12.93,
+      "audio_duration_s": 22.75,
+      "rtf": 0.569,
+      "peak_rss_gib": 3.33,
+      "mlx_peak_gib": 7.5,
+      "silence": {
+        "total_silence_pct": 24.0,
+        "pause_count_ge_100ms": 10,
+        "mean_pause_ms": 418.0,
+        "max_pause_ms": 600,
+        "peak_dbfs": -2.0
+      },
+      "failures": 0,
+      "ref_id": "urban_conversational_long",
+      "ref_dur_s": 15.31
+    },
+    {
+      "name": "03_base_motivational_ref",
+      "gen_time_s": 13.18,
+      "audio_duration_s": 23.55,
+      "rtf": 0.56,
+      "peak_rss_gib": 3.33,
+      "mlx_peak_gib": 7.56,
+      "silence": {
+        "total_silence_pct": 21.2,
+        "pause_count_ge_100ms": 10,
+        "mean_pause_ms": 388.0,
+        "max_pause_ms": 660,
+        "peak_dbfs": -2.0
+      },
+      "failures": 0,
+      "ref_id": "warm_motivational_long",
+      "ref_dur_s": 15.21
+    },
+    {
+      "name": "04_base_podcast_ref",
+      "gen_time_s": 13.52,
+      "audio_duration_s": 23.68,
+      "rtf": 0.571,
+      "peak_rss_gib": 3.33,
+      "mlx_peak_gib": 7.61,
+      "silence": {
+        "total_silence_pct": 26.6,
+        "pause_count_ge_100ms": 10,
+        "mean_pause_ms": 466.0,
+        "max_pause_ms": 800,
+        "peak_dbfs": -2.0
+      },
+      "failures": 0,
+      "ref_id": "casual_podcast_host_long",
+      "ref_dur_s": 15.15
+    },
+    {
+      "name": "delivery_casual",
+      "gen_time_s": 4.21,
+      "audio_duration_s": 6.58,
+      "rtf": 0.641,
+      "peak_rss_gib": 3.33,
+      "mlx_peak_gib": 6.51,
+      "silence": {
+        "total_silence_pct": 14.6,
+        "pause_count_ge_100ms": 4,
+        "mean_pause_ms": 170.0,
+        "max_pause_ms": 380,
+        "peak_dbfs": -2.0
+      },
+      "failures": 0,
+      "ref_id": "urban_conversational_long",
+      "delivery": "casual"
+    },
+    {
+      "name": "delivery_questioning",
+      "gen_time_s": 3.52,
+      "audio_duration_s": 5.38,
+      "rtf": 0.655,
+      "peak_rss_gib": 3.33,
+      "mlx_peak_gib": 6.3,
+      "silence": {
+        "total_silence_pct": 23.5,
+        "pause_count_ge_100ms": 2,
+        "mean_pause_ms": 370.0,
+        "max_pause_ms": 640,
+        "peak_dbfs": -2.0
+      },
+      "failures": 0,
+      "ref_id": "urban_conversational_long",
+      "delivery": "questioning"
+    },
+    {
+      "name": "delivery_motivational",
+      "gen_time_s": 4.08,
+      "audio_duration_s": 6.99,
+      "rtf": 0.585,
+      "peak_rss_gib": 3.33,
+      "mlx_peak_gib": 6.55,
+      "silence": {
+        "total_silence_pct": 11.5,
+        "pause_count_ge_100ms": 4,
+        "mean_pause_ms": 130.0,
+        "max_pause_ms": 160,
+        "peak_dbfs": -2.0
+      },
+      "failures": 0,
+      "ref_id": "urban_conversational_long",
+      "delivery": "motivational"
+    },
+    {
+      "name": "delivery_serious_explanation",
+      "gen_time_s": 4.36,
+      "audio_duration_s": 7.3,
+      "rtf": 0.597,
+      "peak_rss_gib": 3.33,
+      "mlx_peak_gib": 6.59,
+      "silence": {
+        "total_silence_pct": 9.9,
+        "pause_count_ge_100ms": 2,
+        "mean_pause_ms": 190.0,
+        "max_pause_ms": 280,
+        "peak_dbfs": -2.0
+      },
+      "failures": 0,
+      "ref_id": "urban_conversational_long",
+      "delivery": "serious_explanation"
+    },
+    {
+      "name": "delivery_excited",
+      "gen_time_s": 4.33,
+      "audio_duration_s": 7.62,
+      "rtf": 0.568,
+      "peak_rss_gib": 3.33,
+      "mlx_peak_gib": 6.77,
+      "silence": {
+        "total_silence_pct": 18.9,
+        "pause_count_ge_100ms": 4,
+        "mean_pause_ms": 245.0,
+        "max_pause_ms": 620,
+        "peak_dbfs": -2.0
+      },
+      "failures": 0,
+      "ref_id": "urban_conversational_long",
+      "delivery": "excited"
+    },
+    {
+      "name": "delivery_reflective",
+      "gen_time_s": 3.63,
+      "audio_duration_s": 5.89,
+      "rtf": 0.615,
+      "peak_rss_gib": 3.33,
+      "mlx_peak_gib": 6.51,
+      "silence": {
+        "total_silence_pct": 16.7,
+        "pause_count_ge_100ms": 3,
+        "mean_pause_ms": 240.0,
+        "max_pause_ms": 520,
+        "peak_dbfs": -2.0
+      },
+      "failures": 0,
+      "ref_id": "urban_conversational_long",
+      "delivery": "reflective"
+    },
+    {
+      "name": "consistency_script_a_tech",
+      "gen_time_s": 5.13,
+      "audio_duration_s": 9.35,
+      "rtf": 0.549,
+      "peak_rss_gib": 3.33,
+      "mlx_peak_gib": 7.04,
+      "silence": {
+        "total_silence_pct": 19.7,
+        "pause_count_ge_100ms": 5,
+        "mean_pause_ms": 256.0,
+        "max_pause_ms": 620,
+        "peak_dbfs": -2.0
+      },
+      "failures": 0,
+      "ref_id": "urban_conversational_long",
+      "script": "script_a_tech"
+    },
+    {
+      "name": "consistency_script_b_story",
+      "gen_time_s": 5.77,
+      "audio_duration_s": 10.62,
+      "rtf": 0.543,
+      "peak_rss_gib": 3.33,
+      "mlx_peak_gib": 7.23,
+      "silence": {
+        "total_silence_pct": 23.4,
+        "pause_count_ge_100ms": 6,
+        "mean_pause_ms": 326.7,
+        "max_pause_ms": 580,
+        "peak_dbfs": -2.0
+      },
+      "failures": 0,
+      "ref_id": "urban_conversational_long",
+      "script": "script_b_story"
+    },
+    {
+      "name": "consistency_script_c_cta",
+      "gen_time_s": 4.01,
+      "audio_duration_s": 6.7,
+      "rtf": 0.599,
+      "peak_rss_gib": 3.33,
+      "mlx_peak_gib": 6.63,
+      "silence": {
+        "total_silence_pct": 18.3,
+        "pause_count_ge_100ms": 3,
+        "mean_pause_ms": 293.3,
+        "max_pause_ms": 360,
+        "peak_dbfs": -2.74
+      },
+      "failures": 0,
+      "ref_id": "urban_conversational_long",
+      "script": "script_c_cta"
+    }
+  ]
+}

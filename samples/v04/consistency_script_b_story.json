@@ -1,0 +1,18 @@
+{
+  "name": "consistency_script_b_story",
+  "gen_time_s": 5.77,
+  "audio_duration_s": 10.62,
+  "rtf": 0.543,
+  "peak_rss_gib": 3.33,
+  "mlx_peak_gib": 7.23,
+  "silence": {
+    "total_silence_pct": 23.4,
+    "pause_count_ge_100ms": 6,
+    "mean_pause_ms": 326.7,
+    "max_pause_ms": 580,
+    "peak_dbfs": -2.0
+  },
+  "failures": 0,
+  "ref_id": "urban_conversational_long",
+  "script": "script_b_story"
+}

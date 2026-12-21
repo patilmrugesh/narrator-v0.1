@@ -1,0 +1,18 @@
+{
+  "name": "delivery_excited",
+  "gen_time_s": 4.33,
+  "audio_duration_s": 7.62,
+  "rtf": 0.568,
+  "peak_rss_gib": 3.33,
+  "mlx_peak_gib": 6.77,
+  "silence": {
+    "total_silence_pct": 18.9,
+    "pause_count_ge_100ms": 4,
+    "mean_pause_ms": 245.0,
+    "max_pause_ms": 620,
+    "peak_dbfs": -2.0
+  },
+  "failures": 0,
+  "ref_id": "urban_conversational_long",
+  "delivery": "excited"
+}

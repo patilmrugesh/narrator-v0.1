@@ -1,0 +1,18 @@
+{
+  "name": "04_base_podcast_ref",
+  "gen_time_s": 13.52,
+  "audio_duration_s": 23.68,
+  "rtf": 0.571,
+  "peak_rss_gib": 3.33,
+  "mlx_peak_gib": 7.61,
+  "silence": {
+    "total_silence_pct": 26.6,
+    "pause_count_ge_100ms": 10,
+    "mean_pause_ms": 466.0,
+    "max_pause_ms": 800,
+    "peak_dbfs": -2.0
+  },
+  "failures": 0,
+  "ref_id": "casual_podcast_host_long",
+  "ref_dur_s": 15.15
+}

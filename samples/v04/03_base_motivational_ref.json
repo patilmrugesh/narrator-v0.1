@@ -1,0 +1,18 @@
+{
+  "name": "03_base_motivational_ref",
+  "gen_time_s": 13.18,
+  "audio_duration_s": 23.55,
+  "rtf": 0.56,
+  "peak_rss_gib": 3.33,
+  "mlx_peak_gib": 7.56,
+  "silence": {
+    "total_silence_pct": 21.2,
+    "pause_count_ge_100ms": 10,
+    "mean_pause_ms": 388.0,
+    "max_pause_ms": 660,
+    "peak_dbfs": -2.0
+  },
+  "failures": 0,
+  "ref_id": "warm_motivational_long",
+  "ref_dur_s": 15.21
+}

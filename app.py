@@ -1,9 +1,10 @@
 """Streamlit front end. Run from the project directory."""
+from pathlib import Path
 import time
 
 import streamlit as st
 
-from narration.engine import MODELS, QWEN3_VOICE_PRESETS, STYLES, NarratorEngine
+from narration.engine import MODELS, QWEN3_VOICE_PRESETS, STYLES, NarratorEngine, load_saved_narrators
 from narration.pipeline import narrate
 
 st.set_page_config(page_title="Narrator · Indian English", layout="centered")
@@ -78,6 +79,14 @@ elif model_key == "qwen3_voicedesign":
         help="Adjusts delivery cues for hooks, questions, transitions, explanations, and conclusions.",
     )
     expressive_summary = "Context-aware" if context_aware else "Uniform VoiceDesign"
+elif model_key == "qwen3_base":
+    saved_narrators = load_saved_narrators()
+    entry = saved_narrators.get(voice)
+    if entry:
+        right.caption(f"Reference ({entry['duration_s']} s): {entry['label']} ({entry['variant']})")
+        right.audio(Path(entry["wav_path"]).read_bytes(), format="audio/wav")
+        st.caption(f"Reference transcript: “{entry['transcript']}” · Delivery follows the reference recording and punctuation (no `instruct` control in Base model).")
+    expressive_summary = "Reference-locked"
 else:
     exaggeration = right.slider("Exaggeration", 0.0, 1.0, 0.55, 0.05)
     cfg_weight = st.slider("CFG weight", 0.0, 1.0, 0.50, 0.05)

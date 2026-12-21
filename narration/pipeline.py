@@ -61,6 +61,6 @@ def narrate(
             yield samples, pause_ms
         progress(total / (total + 1), "Encoding WAV and MP3…")
 
-    output = render(clips(), trim_long_silences_ms=750, balance_loudness=True)
+    output = render(clips(), trim_long_silences_ms=1100, balance_loudness=True)
     progress(1.0, "Narration ready")
     return output
