@@ -2,13 +2,34 @@
 from collections.abc import Callable
 
 from .audio import Exports, render
-from .engine import Svara
-from .segments import segment_script
+from .engine import NarratorEngine
+from .segments import PARAGRAPH_MAX_CHARS, PARAGRAPH_MAX_WORDS, segment_script
 
 
-def narrate(engine: Svara, text: str, voice: str, style: str,
-            progress: Callable[[float, str], None]) -> Exports:
-    parts = segment_script(text)
+def narrate(
+    engine: NarratorEngine,
+    text: str,
+    voice: str,
+    style: str,
+    progress: Callable[[float, str], None],
+    *,
+    max_chars: int = PARAGRAPH_MAX_CHARS,
+    max_words: int = PARAGRAPH_MAX_WORDS,
+    paragraph_pause: int = 420,
+    sentence_pause: int = 260,
+    clause_pause: int = 140,
+    word_pause: int = 75,
+    **synth_kwargs,
+) -> Exports:
+    parts = segment_script(
+        text,
+        max_chars=max_chars,
+        max_words=max_words,
+        sentence_pause=sentence_pause,
+        clause_pause=clause_pause,
+        word_pause=word_pause,
+        paragraph_pause=paragraph_pause,
+    )
     total = len(parts)
 
     def clips():
@@ -16,7 +37,7 @@ def narrate(engine: Svara, text: str, voice: str, style: str,
             label = f"Segment {i} of {total}"
             progress((i - 1) / (total + 1), f"Generating segment {i} of {total}…")
             try:
-                samples = engine.synthesize(part.text, voice, style)
+                samples = engine.synthesize(part.text, voice, style, **synth_kwargs)
             except Exception as exc:
                 raise RuntimeError(f"{label} failed. {exc}") from exc
             yield samples, part.pause_ms

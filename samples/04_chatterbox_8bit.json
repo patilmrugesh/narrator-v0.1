@@ -1,0 +1,20 @@
+{
+  "config": "04_chatterbox_8bit",
+  "model_id": "mlx-community/chatterbox-8bit",
+  "sample_rate": 24000,
+  "segments": 2,
+  "load_time_s": 173.38,
+  "cold_gen_time_s": 12.93,
+  "warm_gen_time_s": 10.1,
+  "audio_duration_s": 20.38,
+  "rtf_warm": 0.496,
+  "peak_rss_gib": 2.16,
+  "mlx_peak_gib": 2.87,
+  "silence": {
+    "total_silence_pct": 10.6,
+    "pause_count_ge_100ms": 6,
+    "mean_pause_ms": 180.0,
+    "max_pause_ms": 420,
+    "peak_dbfs": -2.0
+  }
+}

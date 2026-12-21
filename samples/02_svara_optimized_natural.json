@@ -1,0 +1,23 @@
+{
+  "config": "02_svara_optimized_natural",
+  "segments": 2,
+  "params": {
+    "temperature": 0.65,
+    "top_p": 0.85,
+    "top_k": 50,
+    "repetition_penalty": 1.25,
+    "tag": "Natural"
+  },
+  "warm_time_s": 161.5,
+  "audio_duration_s": 24.98,
+  "rtf_warm": 6.464,
+  "peak_rss_gib": 2.69,
+  "mlx_peak_gib": 4.82,
+  "silence": {
+    "total_silence_pct": 19.8,
+    "pause_count_ge_100ms": 11,
+    "mean_pause_ms": 367.3,
+    "max_pause_ms": 1020,
+    "peak_dbfs": -2.0
+  }
+}

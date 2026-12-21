@@ -1,0 +1,23 @@
+{
+  "config": "02b_svara_optimized_happy",
+  "segments": 2,
+  "params": {
+    "temperature": 0.65,
+    "top_p": 0.85,
+    "top_k": 50,
+    "repetition_penalty": 1.25,
+    "tag": "<happy>"
+  },
+  "warm_time_s": 198.01,
+  "audio_duration_s": 27.16,
+  "rtf_warm": 7.289,
+  "peak_rss_gib": 2.69,
+  "mlx_peak_gib": 4.82,
+  "silence": {
+    "total_silence_pct": 24.9,
+    "pause_count_ge_100ms": 18,
+    "mean_pause_ms": 318.9,
+    "max_pause_ms": 800,
+    "peak_dbfs": -2.0
+  }
+}

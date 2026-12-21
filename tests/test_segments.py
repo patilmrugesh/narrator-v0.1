@@ -1,6 +1,6 @@
 import unittest
 
-from narration.segments import MAX_CHARS, MAX_WORDS, Segment, segment_script
+from narration.segments import MAX_CHARS, MAX_WORDS, PARAGRAPH_MAX_CHARS, PARAGRAPH_MAX_WORDS, Segment, segment_script
 
 
 class SegmentTests(unittest.TestCase):
@@ -35,3 +35,8 @@ class SegmentTests(unittest.TestCase):
         for text in ("", " \n ", "x" * (MAX_CHARS + 1)):
             with self.assertRaises(ValueError):
                 segment_script(text)
+
+    def test_paragraph_mode_keeps_multi_sentence_context(self):
+        text = "Wait — have you wondered why? Last week in Bengaluru, I met a creator."
+        parts = segment_script(text, max_chars=PARAGRAPH_MAX_CHARS, max_words=PARAGRAPH_MAX_WORDS, paragraph_pause=420)
+        self.assertEqual(parts, [Segment(text, 0)])

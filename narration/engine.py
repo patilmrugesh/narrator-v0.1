@@ -1,4 +1,5 @@
-"""Lazy, offline MLX inference, shared by Streamlit sessions."""
+"""Lazy MLX inference engines, shared by Streamlit sessions."""
+from dataclasses import dataclass
 import os
 from threading import Lock
 
@@ -9,38 +10,138 @@ from .download import assets
 SAMPLE_RATE = 24_000
 VOICES = ("English (Indian) (Male)", "English (Indian) (Female)")
 STYLES = {"Natural": "", "Happy": "<happy>", "Sad": "<sad>", "Angry": "<anger>", "Fearful": "<fear>"}
-MAX_TOKENS = 2048
+MAX_TOKENS = 4096
+
+QWEN3_VOICE_PRESETS = {
+    "Indian Male YouTuber": (
+        "A confident, warm young Indian male YouTuber speaking naturally and expressively "
+        "to his audience in clear Indian English, conversational storytelling tone, "
+        "dynamic pacing, natural pauses and emphasis."
+    ),
+    "Indian Female YouTuber": (
+        "A confident, warm young Indian female YouTuber speaking naturally and expressively "
+        "to her audience in clear Indian English, conversational storytelling tone, "
+        "dynamic pacing, natural pauses and emphasis."
+    ),
+    "Custom Style Prompt": "",
+}
 
 
-class Svara:
-    def __init__(self):
+@dataclass(frozen=True)
+class ModelSpec:
+    key: str
+    label: str
+    repo_id: str
+    license: str
+    voices: tuple[str, ...]
+    default_temperature: float
+    default_top_p: float
+    default_top_k: int
+    default_repetition_penalty: float
+    default_max_tokens: int
+    default_max_chars: int
+
+
+MODELS: dict[str, ModelSpec] = {
+    "qwen3_voicedesign": ModelSpec(
+        key="qwen3_voicedesign",
+        label="Qwen3-TTS VoiceDesign (8-bit)",
+        repo_id="mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+        license="Apache 2.0",
+        voices=tuple(QWEN3_VOICE_PRESETS),
+        default_temperature=0.70,
+        default_top_p=0.90,
+        default_top_k=50,
+        default_repetition_penalty=1.05,
+        default_max_tokens=4096,
+        default_max_chars=290,
+    ),
+    "svara": ModelSpec(
+        key="svara",
+        label="Svara-TTS (8-bit)",
+        repo_id="mlx-community/svara-tts-v1-8bit",
+        license="Apache 2.0",
+        voices=VOICES,
+        default_temperature=0.65,
+        default_top_p=0.85,
+        default_top_k=50,
+        default_repetition_penalty=1.25,
+        default_max_tokens=MAX_TOKENS,
+        default_max_chars=290,
+    ),
+    "chatterbox": ModelSpec(
+        key="chatterbox",
+        label="Chatterbox (8-bit)",
+        repo_id="mlx-community/chatterbox-8bit",
+        license="MIT / Apache 2.0",
+        voices=("Default",),
+        default_temperature=0.75,
+        default_top_p=0.95,
+        default_top_k=50,
+        default_repetition_penalty=1.20,
+        default_max_tokens=1500,
+        default_max_chars=290,
+    ),
+}
+
+
+class NarratorEngine:
+    """Lazy, thread-safe MLX TTS engine supporting Svara, Qwen3-TTS VoiceDesign, and Chatterbox."""
+
+    def __init__(self, model_key: str = "svara"):
+        if model_key not in MODELS:
+            raise ValueError(f"Unknown model {model_key!r}. Choose one of {tuple(MODELS)}.")
+        self.model_key = model_key
+        self.spec = MODELS[model_key]
         self._lock = Lock()
         self._model = None
 
     def _load(self):
-        # Set before importing the hub or MLX Audio (the decoder loads on import).
-        os.environ["HF_HUB_OFFLINE"] = "1"
         os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
-        try:
-            local = assets()
-        except (OSError, ValueError) as exc:
-            raise RuntimeError(
-                "Svara or its decoder is missing. Run python -m narration.download "
-                "in your virtual environment, then restart the app."
-            ) from exc
         from mlx_audio.tts.utils import load_model
 
-        # The generic Orpheus loader defaults to a different tokenizer.
-        model = load_model(local, tokenizer_name=str(local))
+        if self.model_key == "svara":
+            os.environ["HF_HUB_OFFLINE"] = "1"
+            try:
+                local = assets(offline=True)
+            except (OSError, ValueError) as exc:
+                raise RuntimeError(
+                    "Svara or its decoder is missing. Run python -m narration.download "
+                    "in your virtual environment, then restart the app."
+                ) from exc
+            model = load_model(local, tokenizer_name=str(local))
+        else:
+            os.environ.pop("HF_HUB_OFFLINE", None)
+            model = load_model(self.spec.repo_id)
+
         if model.sample_rate != SAMPLE_RATE:
-            raise RuntimeError(f"Expected 24 kHz audio, received {model.sample_rate} Hz.")
+            raise RuntimeError(f"Expected {SAMPLE_RATE} Hz audio, received {model.sample_rate} Hz.")
         return model
 
-    def synthesize(self, text: str, voice: str, style: str) -> np.ndarray:
-        if voice not in VOICES or style not in STYLES:
-            raise ValueError("Choose a listed voice and style.")
-        tag = STYLES[style]
-        prompt = f"{text} {tag}" if tag else text
+    def synthesize(
+        self,
+        text: str,
+        voice: str,
+        style: str = "Natural",
+        *,
+        temperature: float | None = None,
+        top_p: float | None = None,
+        top_k: int | None = None,
+        repetition_penalty: float | None = None,
+        max_tokens: int | None = None,
+        instruct: str | None = None,
+        exaggeration: float = 0.55,
+        cfg_weight: float = 0.50,
+    ) -> np.ndarray:
+        if voice not in self.spec.voices:
+            raise ValueError(f"Choose a listed voice for {self.spec.label}.")
+
+        temp = self.spec.default_temperature if temperature is None else float(temperature)
+        tp = self.spec.default_top_p if top_p is None else float(top_p)
+        tk = self.spec.default_top_k if top_k is None else int(top_k)
+        rep = self.spec.default_repetition_penalty if repetition_penalty is None else float(repetition_penalty)
+        mtok = self.spec.default_max_tokens if max_tokens is None else int(max_tokens)
+
         with self._lock:
             if self._model is None:
                 self._model = self._load()
@@ -48,15 +149,68 @@ class Svara:
 
             audio = []
             try:
-                for piece in self._model.generate(
-                    text=prompt, voice=voice, temperature=0.75, top_p=0.9, top_k=40,
-                    repetition_penalty=1.1, max_tokens=MAX_TOKENS, stream=False,
-                ):
-                    if piece.token_count >= MAX_TOKENS:
-                        raise RuntimeError("Speech reached the length limit. Insert a paragraph break here.")
-                    audio.append(np.asarray(piece.audio.astype(mx.float32)).reshape(-1).copy())
+                if self.model_key == "svara":
+                    if style not in STYLES:
+                        raise ValueError("Choose a listed voice and style.")
+                    tag = STYLES[style]
+                    prompt = f"{text} {tag}" if tag else text
+                    gen = self._model.generate(
+                        text=prompt,
+                        voice=voice,
+                        temperature=temp,
+                        top_p=tp,
+                        top_k=tk,
+                        repetition_penalty=rep,
+                        max_tokens=mtok,
+                        stream=False,
+                    )
+                    for piece in gen:
+                        if getattr(piece, "token_count", 0) >= mtok:
+                            raise RuntimeError("Speech reached the length limit. Insert a paragraph break here.")
+                        audio.append(np.asarray(piece.audio.astype(mx.float32)).reshape(-1).copy())
+
+                elif self.model_key == "qwen3_voicedesign":
+                    prompt_instruct = (instruct or "").strip() or QWEN3_VOICE_PRESETS.get(voice, "")
+                    if not prompt_instruct:
+                        raise ValueError("Provide a style instruction for Custom Style Prompt.")
+                    gen = self._model.generate_voice_design(
+                        text=text,
+                        instruct=prompt_instruct,
+                        language="English",
+                        temperature=temp,
+                        top_p=tp,
+                        top_k=tk,
+                        repetition_penalty=rep,
+                        max_tokens=mtok,
+                        stream=False,
+                    )
+                    for piece in gen:
+                        audio.append(np.asarray(piece.audio.astype(mx.float32)).reshape(-1).copy())
+
+                elif self.model_key == "chatterbox":
+                    gen = self._model.generate(
+                        text=text,
+                        exaggeration=float(exaggeration),
+                        cfg_weight=float(cfg_weight),
+                        temperature=temp,
+                        top_p=tp,
+                        repetition_penalty=rep,
+                        max_new_tokens=mtok,
+                        verbose=False,
+                        stream=False,
+                    )
+                    for piece in gen:
+                        audio.append(np.asarray(piece.audio.astype(mx.float32)).reshape(-1).copy())
+
                 if not audio:
                     raise RuntimeError("The model returned no audio. Try a shorter sentence.")
                 return audio[0] if len(audio) == 1 else np.concatenate(audio)
             finally:
                 mx.clear_cache()
+
+
+class Svara(NarratorEngine):
+    """Backward-compatible Svara-TTS 8-bit engine."""
+
+    def __init__(self):
+        super().__init__(model_key="svara")

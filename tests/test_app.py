@@ -6,7 +6,7 @@ from unittest.mock import patch
 import numpy as np
 from streamlit.testing.v1 import AppTest
 
-from narration.engine import MAX_TOKENS, Svara, VOICES
+from narration.engine import MAX_TOKENS, MODELS, NarratorEngine, Svara, VOICES
 from narration.pipeline import narrate
 
 APP = Path(__file__).resolve().parents[1] / "app.py"
@@ -47,25 +47,44 @@ class IntegrationTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "no audio"):
                 engine.synthesize("Hello.", VOICES[1], "Natural")
 
+    def test_qwen3_and_chatterbox_engines(self):
+        import mlx.core as mx
+        with patch.object(NarratorEngine, "_load") as load:
+            model = load.return_value
+            model.generate_voice_design.return_value = [SimpleNamespace(audio=mx.array(tone()))]
+            qwen = NarratorEngine("qwen3_voicedesign")
+            out = qwen.synthesize("Namaste!", MODELS["qwen3_voicedesign"].voices[0], instruct="Warm Indian tone")
+            np.testing.assert_allclose(out, tone())
+            self.assertEqual(model.generate_voice_design.call_args.kwargs["instruct"], "Warm Indian tone")
+
+            model.generate.return_value = [SimpleNamespace(audio=mx.array(tone()))]
+            cb = NarratorEngine("chatterbox")
+            out_cb = cb.synthesize("Hello!", "Default", exaggeration=0.6, cfg_weight=0.4)
+            np.testing.assert_allclose(out_cb, tone())
+            self.assertEqual(model.generate.call_args.kwargs["exaggeration"], 0.6)
+            self.assertEqual(model.generate.call_args.kwargs["cfg_weight"], 0.4)
+
     def test_ui_preview_and_exports_with_synthetic_audio(self):
-        with patch.object(Svara, "synthesize", return_value=tone()) as synth:
+        with patch.object(NarratorEngine, "synthesize", return_value=tone()) as synth:
             app = AppTest.from_file(str(APP)).run()
             synth.assert_not_called()
             app.button[0].click().run()
             self.assertTrue(app.warning)
             app.text_area[0].set_value("Hello from Pune.")
-            app.selectbox[0].select(VOICES[1])
-            app.selectbox[1].select("Happy")
+            app.selectbox[0].select("svara").run()
+            app.selectbox[1].select(VOICES[1])
+            app.selectbox[2].select("Happy")
             app.button[0].click().run()
             self.assertFalse(app.exception)
             self.assertFalse(app.error)
-            synth.assert_called_once_with("Hello from Pune.", VOICES[1], "Happy")
+            synth.assert_called_once()
+            self.assertEqual(synth.call_args.args, ("Hello from Pune.", VOICES[1], "Happy"))
             self.assertEqual(len(app.get("audio")), 1)
             self.assertEqual(len(app.get("download_button")), 2)
             self.assertIn("Generated in", app.caption[-1].value)
 
     def test_error_shows_segment(self):
-        with patch.object(Svara, "synthesize", side_effect=RuntimeError("out of memory")):
+        with patch.object(NarratorEngine, "synthesize", side_effect=RuntimeError("out of memory")):
             app = AppTest.from_file(str(APP)).run()
             app.text_area[0].set_value("Try this.")
             app.button[0].click().run()

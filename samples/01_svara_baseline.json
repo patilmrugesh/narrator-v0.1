@@ -1,0 +1,17 @@
+{
+  "config": "01_svara_baseline",
+  "segments": 5,
+  "cold_time_s": 71.59,
+  "warm_time_s": 67.72,
+  "audio_duration_s": 27.2,
+  "rtf_warm": 2.49,
+  "peak_rss_gib": 0.67,
+  "mlx_peak_gib": 4.82,
+  "silence": {
+    "total_silence_pct": 23.0,
+    "pause_count_ge_100ms": 13,
+    "mean_pause_ms": 421.5,
+    "max_pause_ms": 820,
+    "peak_dbfs": -2.0
+  }
+}

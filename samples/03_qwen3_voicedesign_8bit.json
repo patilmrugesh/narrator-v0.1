@@ -1,0 +1,20 @@
+{
+  "config": "03_qwen3_voicedesign_8bit",
+  "model_id": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+  "sample_rate": 24000,
+  "segments": 2,
+  "load_time_s": 320.39,
+  "cold_gen_time_s": 18.03,
+  "warm_gen_time_s": 12.13,
+  "audio_duration_s": 26.05,
+  "rtf_warm": 0.466,
+  "peak_rss_gib": 3.44,
+  "mlx_peak_gib": 7.21,
+  "silence": {
+    "total_silence_pct": 19.9,
+    "pause_count_ge_100ms": 10,
+    "mean_pause_ms": 328.0,
+    "max_pause_ms": 520,
+    "peak_dbfs": -2.0
+  }
+}
