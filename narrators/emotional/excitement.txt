@@ -1,0 +1,1 @@
+This is genuinely wild — everything runs completely offline on a thin laptop, faster than real time, with zero API costs!

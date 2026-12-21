@@ -1,0 +1,44 @@
+{
+  "name": "D_5min_mixed",
+  "gen_time_s": 118.53,
+  "audio_duration_s": 177.15,
+  "rtf": 0.669,
+  "peak_rss_gib": 2.41,
+  "mlx_peak_gib": 7.15,
+  "silence_raw": {
+    "total_silence_pct": 20.9,
+    "pause_count_ge_100ms": 76,
+    "mean_pause_ms": 348.4,
+    "max_pause_ms": 760
+  },
+  "silence_proc": {
+    "total_silence_pct": 22.5,
+    "pause_count_ge_100ms": 78,
+    "mean_pause_ms": 351.5,
+    "max_pause_ms": 780
+  },
+  "failures": 0,
+  "mode": "base_emotional_refs",
+  "segments": 19,
+  "roles": [
+    "hook->curiosity",
+    "explanation->serious_explanation",
+    "explanation->serious_explanation",
+    "transition->casual",
+    "transition->casual",
+    "explanation->serious_explanation",
+    "explanation->serious_explanation",
+    "explanation->serious_explanation",
+    "explanation->serious_explanation",
+    "explanation->serious_explanation",
+    "explanation->serious_explanation",
+    "explanation->serious_explanation",
+    "explanation->serious_explanation",
+    "explanation->serious_explanation",
+    "explanation->serious_explanation",
+    "explanation->serious_explanation",
+    "explanation->serious_explanation",
+    "explanation->serious_explanation",
+    "conclusion->reflection"
+  ]
+}

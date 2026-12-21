@@ -1,0 +1,28 @@
+{
+  "name": "C_book_story_base_emo",
+  "gen_time_s": 22.61,
+  "audio_duration_s": 35.2,
+  "rtf": 0.642,
+  "peak_rss_gib": 2.41,
+  "mlx_peak_gib": 7.06,
+  "silence_raw": {
+    "total_silence_pct": 22.8,
+    "pause_count_ge_100ms": 16,
+    "mean_pause_ms": 395.0,
+    "max_pause_ms": 780
+  },
+  "silence_proc": {
+    "total_silence_pct": 22.4,
+    "pause_count_ge_100ms": 16,
+    "mean_pause_ms": 391.2,
+    "max_pause_ms": 780
+  },
+  "failures": 0,
+  "mode": "base_emotional_refs",
+  "roles": [
+    "hook->curiosity",
+    "explanation->serious_explanation",
+    "conclusion->reflection"
+  ],
+  "segments": 3
+}

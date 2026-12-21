@@ -1,0 +1,23 @@
+{
+  "name": "B_tech_base_fixed",
+  "gen_time_s": 21.87,
+  "audio_duration_s": 30.88,
+  "rtf": 0.708,
+  "peak_rss_gib": 2.41,
+  "mlx_peak_gib": 7.79,
+  "silence_raw": {
+    "total_silence_pct": 23.5,
+    "pause_count_ge_100ms": 13,
+    "mean_pause_ms": 400.0,
+    "max_pause_ms": 880
+  },
+  "silence_proc": {
+    "total_silence_pct": 23.1,
+    "pause_count_ge_100ms": 13,
+    "mean_pause_ms": 398.5,
+    "max_pause_ms": 880
+  },
+  "failures": 0,
+  "mode": "base_fixed_ref",
+  "segments": 2
+}

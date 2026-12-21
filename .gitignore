@@ -4,5 +4,10 @@ __pycache__/
 *.py[cod]
 *.wav
 *.mp3
+*.m4a
 *.safetensors
+*.npy
+*.pt
+narrators/human/
+narrators/humans/
 check-*/

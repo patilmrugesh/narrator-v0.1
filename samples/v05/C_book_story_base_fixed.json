@@ -1,0 +1,23 @@
+{
+  "name": "C_book_story_base_fixed",
+  "gen_time_s": 27.87,
+  "audio_duration_s": 35.91,
+  "rtf": 0.776,
+  "peak_rss_gib": 2.41,
+  "mlx_peak_gib": 7.64,
+  "silence_raw": {
+    "total_silence_pct": 22.1,
+    "pause_count_ge_100ms": 15,
+    "mean_pause_ms": 416.0,
+    "max_pause_ms": 760
+  },
+  "silence_proc": {
+    "total_silence_pct": 22.0,
+    "pause_count_ge_100ms": 15,
+    "mean_pause_ms": 416.0,
+    "max_pause_ms": 760
+  },
+  "failures": 0,
+  "mode": "base_fixed_ref",
+  "segments": 3
+}

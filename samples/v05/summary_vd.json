@@ -1,0 +1,71 @@
+[
+  {
+    "name": "A_motivational_voicedesign",
+    "mode": "voicedesign_context_aware",
+    "segments": 2,
+    "gen_time_s": 12.5,
+    "audio_duration_s": 24.0,
+    "rtf": 0.521,
+    "peak_rss_gib": 3.09,
+    "mlx_peak_gib": 7.34,
+    "silence_raw": {
+      "total_silence_pct": 32.7,
+      "pause_count_ge_100ms": 12,
+      "mean_pause_ms": 570.0,
+      "max_pause_ms": 1340
+    },
+    "silence_proc": {
+      "total_silence_pct": 28.4,
+      "pause_count_ge_100ms": 12,
+      "mean_pause_ms": 451.7,
+      "max_pause_ms": 980
+    },
+    "failures": 0
+  },
+  {
+    "name": "B_tech_voicedesign",
+    "mode": "voicedesign_context_aware",
+    "segments": 2,
+    "gen_time_s": 16.32,
+    "audio_duration_s": 35.01,
+    "rtf": 0.466,
+    "peak_rss_gib": 3.09,
+    "mlx_peak_gib": 6.96,
+    "silence_raw": {
+      "total_silence_pct": 19.4,
+      "pause_count_ge_100ms": 14,
+      "mean_pause_ms": 357.1,
+      "max_pause_ms": 1040
+    },
+    "silence_proc": {
+      "total_silence_pct": 20.2,
+      "pause_count_ge_100ms": 15,
+      "mean_pause_ms": 354.7,
+      "max_pause_ms": 1040
+    },
+    "failures": 0
+  },
+  {
+    "name": "C_book_story_voicedesign",
+    "mode": "voicedesign_context_aware",
+    "segments": 3,
+    "gen_time_s": 23.19,
+    "audio_duration_s": 47.73,
+    "rtf": 0.486,
+    "peak_rss_gib": 3.09,
+    "mlx_peak_gib": 6.82,
+    "silence_raw": {
+      "total_silence_pct": 28.5,
+      "pause_count_ge_100ms": 22,
+      "mean_pause_ms": 526.4,
+      "max_pause_ms": 1260
+    },
+    "silence_proc": {
+      "total_silence_pct": 27.0,
+      "pause_count_ge_100ms": 21,
+      "mean_pause_ms": 505.7,
+      "max_pause_ms": 960
+    },
+    "failures": 0
+  }
+]

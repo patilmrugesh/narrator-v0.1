@@ -1,0 +1,27 @@
+{
+  "name": "B_tech_base_emo",
+  "gen_time_s": 21.47,
+  "audio_duration_s": 28.12,
+  "rtf": 0.763,
+  "peak_rss_gib": 2.41,
+  "mlx_peak_gib": 6.31,
+  "silence_raw": {
+    "total_silence_pct": 19.0,
+    "pause_count_ge_100ms": 9,
+    "mean_pause_ms": 395.6,
+    "max_pause_ms": 740
+  },
+  "silence_proc": {
+    "total_silence_pct": 18.8,
+    "pause_count_ge_100ms": 9,
+    "mean_pause_ms": 395.6,
+    "max_pause_ms": 740
+  },
+  "failures": 0,
+  "mode": "base_emotional_refs",
+  "roles": [
+    "hook->curiosity",
+    "conclusion->reflection"
+  ],
+  "segments": 2
+}

@@ -1,0 +1,88 @@
+{
+  "anchor": {
+    "duration_s": 15.31,
+    "rms_dbfs": -23.91,
+    "f0_median_hz": 180.5,
+    "f0_std_hz": 44.6
+  },
+  "emotions": {
+    "casual": {
+      "id": "casual",
+      "wav": "narrators/emotional/casual.wav",
+      "transcript": "So yesterday I was grabbing chai near my desk, and honestly, the simplest habit ended up changing how I work.",
+      "temperature": 0.7,
+      "gen_time_s": 5.14,
+      "chars_per_sec": 18.0,
+      "duration_s": 6.06,
+      "rms_dbfs": -19.32,
+      "f0_median_hz": 160.0,
+      "f0_std_hz": 39.8,
+      "f0_delta_hz": -20.5
+    },
+    "curiosity": {
+      "id": "curiosity",
+      "wav": "narrators/emotional/curiosity.wav",
+      "transcript": "Wait \u2014 have you ever wondered why some creators explain complex ideas in two minutes while others lose you in ten seconds?",
+      "temperature": 0.78,
+      "gen_time_s": 5.01,
+      "chars_per_sec": 19.0,
+      "duration_s": 6.42,
+      "rms_dbfs": -20.71,
+      "f0_median_hz": 141.2,
+      "f0_std_hz": 35.2,
+      "f0_delta_hz": -39.3
+    },
+    "excitement": {
+      "id": "excitement",
+      "wav": "narrators/emotional/excitement.wav",
+      "transcript": "This is genuinely wild \u2014 everything runs completely offline on a thin laptop, faster than real time, with zero API costs!",
+      "temperature": 0.85,
+      "gen_time_s": 5.89,
+      "chars_per_sec": 15.4,
+      "duration_s": 7.86,
+      "rms_dbfs": -20.22,
+      "f0_median_hz": 158.4,
+      "f0_std_hz": 37.3,
+      "f0_delta_hz": -22.1
+    },
+    "serious_explanation": {
+      "id": "serious_explanation",
+      "wav": "narrators/emotional/serious_explanation.wav",
+      "transcript": "Unified memory works because the CPU and GPU share one address space, which removes redundant copying across the system bus.",
+      "temperature": 0.6,
+      "gen_time_s": 5.55,
+      "chars_per_sec": 17.4,
+      "duration_s": 7.12,
+      "rms_dbfs": -20.99,
+      "f0_median_hz": 151.9,
+      "f0_std_hz": 33.7,
+      "f0_delta_hz": -28.6
+    },
+    "motivation": {
+      "id": "motivation",
+      "wav": "narrators/emotional/motivation.wav",
+      "transcript": "Some days feel painfully slow. Keep showing up anyway, because steady work compounds long before anyone else notices.",
+      "temperature": 0.75,
+      "gen_time_s": 5.99,
+      "chars_per_sec": 15.4,
+      "duration_s": 7.58,
+      "rms_dbfs": -19.17,
+      "f0_median_hz": 154.8,
+      "f0_std_hz": 33.5,
+      "f0_delta_hz": -25.7
+    },
+    "reflection": {
+      "id": "reflection",
+      "wav": "narrators/emotional/reflection.wav",
+      "transcript": "At the end of the day, great storytelling isn't about sounding smart. It's about making the person listening feel understood.",
+      "temperature": 0.62,
+      "gen_time_s": 5.91,
+      "chars_per_sec": 20.3,
+      "duration_s": 6.15,
+      "rms_dbfs": -19.28,
+      "f0_median_hz": 161.1,
+      "f0_std_hz": 40.4,
+      "f0_delta_hz": -19.4
+    }
+  }
+}

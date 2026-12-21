@@ -1,0 +1,27 @@
+{
+  "name": "A_motivational_base_emo",
+  "gen_time_s": 12.73,
+  "audio_duration_s": 18.66,
+  "rtf": 0.682,
+  "peak_rss_gib": 2.41,
+  "mlx_peak_gib": 6.81,
+  "silence_raw": {
+    "total_silence_pct": 23.3,
+    "pause_count_ge_100ms": 9,
+    "mean_pause_ms": 340.0,
+    "max_pause_ms": 540
+  },
+  "silence_proc": {
+    "total_silence_pct": 23.1,
+    "pause_count_ge_100ms": 9,
+    "mean_pause_ms": 333.3,
+    "max_pause_ms": 540
+  },
+  "failures": 0,
+  "mode": "base_emotional_refs",
+  "roles": [
+    "explanation->motivation",
+    "conclusion->reflection"
+  ],
+  "segments": 2
+}

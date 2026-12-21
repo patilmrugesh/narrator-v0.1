@@ -1,0 +1,23 @@
+{
+  "name": "C_book_story_voicedesign",
+  "mode": "voicedesign_context_aware",
+  "segments": 3,
+  "gen_time_s": 23.19,
+  "audio_duration_s": 47.73,
+  "rtf": 0.486,
+  "peak_rss_gib": 3.09,
+  "mlx_peak_gib": 6.82,
+  "silence_raw": {
+    "total_silence_pct": 28.5,
+    "pause_count_ge_100ms": 22,
+    "mean_pause_ms": 526.4,
+    "max_pause_ms": 1260
+  },
+  "silence_proc": {
+    "total_silence_pct": 27.0,
+    "pause_count_ge_100ms": 21,
+    "mean_pause_ms": 505.7,
+    "max_pause_ms": 960
+  },
+  "failures": 0
+}

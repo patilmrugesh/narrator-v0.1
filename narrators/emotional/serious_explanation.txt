@@ -1,0 +1,1 @@
+Unified memory works because the CPU and GPU share one address space, which removes redundant copying across the system bus.

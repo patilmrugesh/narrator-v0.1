@@ -1,0 +1,197 @@
+[
+  {
+    "name": "A_motivational_base_fixed",
+    "gen_time_s": 15.84,
+    "audio_duration_s": 19.55,
+    "rtf": 0.81,
+    "peak_rss_gib": 2.41,
+    "mlx_peak_gib": 7.37,
+    "silence_raw": {
+      "total_silence_pct": 25.6,
+      "pause_count_ge_100ms": 12,
+      "mean_pause_ms": 313.3,
+      "max_pause_ms": 660
+    },
+    "silence_proc": {
+      "total_silence_pct": 25.6,
+      "pause_count_ge_100ms": 12,
+      "mean_pause_ms": 313.3,
+      "max_pause_ms": 660
+    },
+    "failures": 0,
+    "mode": "base_fixed_ref",
+    "segments": 2
+  },
+  {
+    "name": "A_motivational_base_emo",
+    "gen_time_s": 12.73,
+    "audio_duration_s": 18.66,
+    "rtf": 0.682,
+    "peak_rss_gib": 2.41,
+    "mlx_peak_gib": 6.81,
+    "silence_raw": {
+      "total_silence_pct": 23.3,
+      "pause_count_ge_100ms": 9,
+      "mean_pause_ms": 340.0,
+      "max_pause_ms": 540
+    },
+    "silence_proc": {
+      "total_silence_pct": 23.1,
+      "pause_count_ge_100ms": 9,
+      "mean_pause_ms": 333.3,
+      "max_pause_ms": 540
+    },
+    "failures": 0,
+    "mode": "base_emotional_refs",
+    "roles": [
+      "explanation->motivation",
+      "conclusion->reflection"
+    ],
+    "segments": 2
+  },
+  {
+    "name": "B_tech_base_fixed",
+    "gen_time_s": 21.87,
+    "audio_duration_s": 30.88,
+    "rtf": 0.708,
+    "peak_rss_gib": 2.41,
+    "mlx_peak_gib": 7.79,
+    "silence_raw": {
+      "total_silence_pct": 23.5,
+      "pause_count_ge_100ms": 13,
+      "mean_pause_ms": 400.0,
+      "max_pause_ms": 880
+    },
+    "silence_proc": {
+      "total_silence_pct": 23.1,
+      "pause_count_ge_100ms": 13,
+      "mean_pause_ms": 398.5,
+      "max_pause_ms": 880
+    },
+    "failures": 0,
+    "mode": "base_fixed_ref",
+    "segments": 2
+  },
+  {
+    "name": "B_tech_base_emo",
+    "gen_time_s": 21.47,
+    "audio_duration_s": 28.12,
+    "rtf": 0.763,
+    "peak_rss_gib": 2.41,
+    "mlx_peak_gib": 6.31,
+    "silence_raw": {
+      "total_silence_pct": 19.0,
+      "pause_count_ge_100ms": 9,
+      "mean_pause_ms": 395.6,
+      "max_pause_ms": 740
+    },
+    "silence_proc": {
+      "total_silence_pct": 18.8,
+      "pause_count_ge_100ms": 9,
+      "mean_pause_ms": 395.6,
+      "max_pause_ms": 740
+    },
+    "failures": 0,
+    "mode": "base_emotional_refs",
+    "roles": [
+      "hook->curiosity",
+      "conclusion->reflection"
+    ],
+    "segments": 2
+  },
+  {
+    "name": "C_book_story_base_fixed",
+    "gen_time_s": 27.87,
+    "audio_duration_s": 35.91,
+    "rtf": 0.776,
+    "peak_rss_gib": 2.41,
+    "mlx_peak_gib": 7.64,
+    "silence_raw": {
+      "total_silence_pct": 22.1,
+      "pause_count_ge_100ms": 15,
+      "mean_pause_ms": 416.0,
+      "max_pause_ms": 760
+    },
+    "silence_proc": {
+      "total_silence_pct": 22.0,
+      "pause_count_ge_100ms": 15,
+      "mean_pause_ms": 416.0,
+      "max_pause_ms": 760
+    },
+    "failures": 0,
+    "mode": "base_fixed_ref",
+    "segments": 3
+  },
+  {
+    "name": "C_book_story_base_emo",
+    "gen_time_s": 22.61,
+    "audio_duration_s": 35.2,
+    "rtf": 0.642,
+    "peak_rss_gib": 2.41,
+    "mlx_peak_gib": 7.06,
+    "silence_raw": {
+      "total_silence_pct": 22.8,
+      "pause_count_ge_100ms": 16,
+      "mean_pause_ms": 395.0,
+      "max_pause_ms": 780
+    },
+    "silence_proc": {
+      "total_silence_pct": 22.4,
+      "pause_count_ge_100ms": 16,
+      "mean_pause_ms": 391.2,
+      "max_pause_ms": 780
+    },
+    "failures": 0,
+    "mode": "base_emotional_refs",
+    "roles": [
+      "hook->curiosity",
+      "explanation->serious_explanation",
+      "conclusion->reflection"
+    ],
+    "segments": 3
+  },
+  {
+    "name": "D_5min_mixed",
+    "gen_time_s": 118.53,
+    "audio_duration_s": 177.15,
+    "rtf": 0.669,
+    "peak_rss_gib": 2.41,
+    "mlx_peak_gib": 7.15,
+    "silence_raw": {
+      "total_silence_pct": 20.9,
+      "pause_count_ge_100ms": 76,
+      "mean_pause_ms": 348.4,
+      "max_pause_ms": 760
+    },
+    "silence_proc": {
+      "total_silence_pct": 22.5,
+      "pause_count_ge_100ms": 78,
+      "mean_pause_ms": 351.5,
+      "max_pause_ms": 780
+    },
+    "failures": 0,
+    "mode": "base_emotional_refs",
+    "segments": 19,
+    "roles": [
+      "hook->curiosity",
+      "explanation->serious_explanation",
+      "explanation->serious_explanation",
+      "transition->casual",
+      "transition->casual",
+      "explanation->serious_explanation",
+      "explanation->serious_explanation",
+      "explanation->serious_explanation",
+      "explanation->serious_explanation",
+      "explanation->serious_explanation",
+      "explanation->serious_explanation",
+      "explanation->serious_explanation",
+      "explanation->serious_explanation",
+      "explanation->serious_explanation",
+      "explanation->serious_explanation",
+      "explanation->serious_explanation",
+      "explanation->serious_explanation",
+      "explanation->serious_explanation",
+      "conclusion->reflection"
+    ]
+  }
+]

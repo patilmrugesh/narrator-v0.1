@@ -1,0 +1,23 @@
+{
+  "name": "A_motivational_base_fixed",
+  "gen_time_s": 15.84,
+  "audio_duration_s": 19.55,
+  "rtf": 0.81,
+  "peak_rss_gib": 2.41,
+  "mlx_peak_gib": 7.37,
+  "silence_raw": {
+    "total_silence_pct": 25.6,
+    "pause_count_ge_100ms": 12,
+    "mean_pause_ms": 313.3,
+    "max_pause_ms": 660
+  },
+  "silence_proc": {
+    "total_silence_pct": 25.6,
+    "pause_count_ge_100ms": 12,
+    "mean_pause_ms": 313.3,
+    "max_pause_ms": 660
+  },
+  "failures": 0,
+  "mode": "base_fixed_ref",
+  "segments": 2
+}
