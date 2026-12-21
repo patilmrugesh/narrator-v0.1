@@ -1,0 +1,25 @@
+{
+  "profile": "05_warm_motivational",
+  "label": "Warm motivational speaker",
+  "instruct": "A 29-year-old Indian male speaker with a warm, reassuring, resonant voice in natural Indian English, steady grounded pacing, empathetic tone, deliberate pauses that let important points land, sincere and encouraging without theatricality.",
+  "params": {
+    "temperature": 0.65,
+    "top_p": 0.9,
+    "top_k": 50,
+    "repetition_penalty": 1.05,
+    "max_tokens": 4096,
+    "seed": 42
+  },
+  "gen_time_s": 17.13,
+  "audio_duration_s": 32.6,
+  "rtf": 0.525,
+  "peak_rss_gib": 2.02,
+  "mlx_peak_gib": 7.14,
+  "silence": {
+    "total_silence_pct": 28.2,
+    "pause_count_ge_100ms": 14,
+    "mean_pause_ms": 497.1,
+    "max_pause_ms": 1200,
+    "peak_dbfs": -2.0
+  }
+}

@@ -1,0 +1,138 @@
+[
+  {
+    "name": "01_baseline_uniform",
+    "gen_time_s": 14.88,
+    "audio_duration_s": 29.66,
+    "rtf": 0.501,
+    "peak_rss_gib": 3.09,
+    "mlx_peak_gib": 6.73,
+    "silence": {
+      "total_silence_pct": 27.1,
+      "pause_count_ge_100ms": 14,
+      "mean_pause_ms": 455.7,
+      "max_pause_ms": 1260,
+      "peak_dbfs": -2.0
+    },
+    "failures": 0,
+    "mode": "uniform"
+  },
+  {
+    "name": "02_context_aware",
+    "gen_time_s": 14.01,
+    "audio_duration_s": 28.54,
+    "rtf": 0.491,
+    "peak_rss_gib": 3.09,
+    "mlx_peak_gib": 6.87,
+    "silence": {
+      "total_silence_pct": 25.9,
+      "pause_count_ge_100ms": 17,
+      "mean_pause_ms": 363.5,
+      "max_pause_ms": 740,
+      "peak_dbfs": -2.0
+    },
+    "failures": 0,
+    "mode": "context_aware"
+  },
+  {
+    "name": "03_consistency_single_pass",
+    "gen_time_s": 14.52,
+    "audio_duration_s": 29.12,
+    "rtf": 0.498,
+    "peak_rss_gib": 3.09,
+    "mlx_peak_gib": 7.72,
+    "silence": {
+      "total_silence_pct": 30.8,
+      "pause_count_ge_100ms": 23,
+      "mean_pause_ms": 291.3,
+      "max_pause_ms": 700,
+      "peak_dbfs": -2.0
+    },
+    "failures": 0,
+    "mode": "single_pass"
+  },
+  {
+    "name": "04_consistency_unseeded",
+    "gen_time_s": 13.63,
+    "audio_duration_s": 28.05,
+    "rtf": 0.486,
+    "peak_rss_gib": 3.09,
+    "mlx_peak_gib": 7.42,
+    "silence": {
+      "total_silence_pct": 23.7,
+      "pause_count_ge_100ms": 11,
+      "mean_pause_ms": 409.1,
+      "max_pause_ms": 880,
+      "peak_dbfs": -2.0
+    },
+    "failures": 0,
+    "mode": "paragraph_unseeded"
+  },
+  {
+    "name": "05_test_motivational_30s",
+    "gen_time_s": 11.71,
+    "audio_duration_s": 24.07,
+    "rtf": 0.486,
+    "peak_rss_gib": 3.09,
+    "mlx_peak_gib": 6.91,
+    "silence": {
+      "total_silence_pct": 25.9,
+      "pause_count_ge_100ms": 13,
+      "mean_pause_ms": 389.2,
+      "max_pause_ms": 660,
+      "peak_dbfs": -2.0
+    },
+    "failures": 0,
+    "profile": "Warm motivational speaker"
+  },
+  {
+    "name": "06_test_tech_60s",
+    "gen_time_s": 17.08,
+    "audio_duration_s": 35.2,
+    "rtf": 0.485,
+    "peak_rss_gib": 3.09,
+    "mlx_peak_gib": 7.12,
+    "silence": {
+      "total_silence_pct": 16.9,
+      "pause_count_ge_100ms": 15,
+      "mean_pause_ms": 256.0,
+      "max_pause_ms": 520,
+      "peak_dbfs": -2.0
+    },
+    "failures": 0,
+    "profile": "Energetic technology YouTuber"
+  },
+  {
+    "name": "07_test_story_2min",
+    "gen_time_s": 47.7,
+    "audio_duration_s": 91.08,
+    "rtf": 0.524,
+    "peak_rss_gib": 3.09,
+    "mlx_peak_gib": 7.34,
+    "silence": {
+      "total_silence_pct": 22.9,
+      "pause_count_ge_100ms": 42,
+      "mean_pause_ms": 397.1,
+      "max_pause_ms": 780,
+      "peak_dbfs": -2.0
+    },
+    "failures": 0,
+    "profile": "Calm and thoughtful storyteller"
+  },
+  {
+    "name": "08_test_indian_entities",
+    "gen_time_s": 7.34,
+    "audio_duration_s": 13.94,
+    "rtf": 0.527,
+    "peak_rss_gib": 3.09,
+    "mlx_peak_gib": 6.88,
+    "silence": {
+      "total_silence_pct": 11.8,
+      "pause_count_ge_100ms": 3,
+      "mean_pause_ms": 113.3,
+      "max_pause_ms": 120,
+      "peak_dbfs": -2.0
+    },
+    "failures": 0,
+    "profile": "Confident Indian educational YouTuber"
+  }
+]

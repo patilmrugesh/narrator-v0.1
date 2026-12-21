@@ -1,0 +1,17 @@
+{
+  "name": "03_consistency_single_pass",
+  "gen_time_s": 14.52,
+  "audio_duration_s": 29.12,
+  "rtf": 0.498,
+  "peak_rss_gib": 3.09,
+  "mlx_peak_gib": 7.72,
+  "silence": {
+    "total_silence_pct": 30.8,
+    "pause_count_ge_100ms": 23,
+    "mean_pause_ms": 291.3,
+    "max_pause_ms": 700,
+    "peak_dbfs": -2.0
+  },
+  "failures": 0,
+  "mode": "single_pass"
+}

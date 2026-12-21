@@ -13,17 +13,37 @@ STYLES = {"Natural": "", "Happy": "<happy>", "Sad": "<sad>", "Angry": "<anger>",
 MAX_TOKENS = 4096
 
 QWEN3_VOICE_PRESETS = {
-    "Indian Male YouTuber": (
-        "A confident, warm young Indian male YouTuber speaking naturally and expressively "
-        "to his audience in clear Indian English, conversational storytelling tone, "
-        "dynamic pacing, natural pauses and emphasis."
+    "Young urban Indian conversational speaker": (
+        "A 24-year-old urban Indian male speaking naturally in clean, everyday Indian English, "
+        "relaxed mid-range pitch, warm conversational tone, unhurried phrasing, gentle emphasis on key words, "
+        "natural micro-pauses, sounding like he is talking one-on-one to a friend."
     ),
-    "Indian Female YouTuber": (
-        "A confident, warm young Indian female YouTuber speaking naturally and expressively "
-        "to her audience in clear Indian English, conversational storytelling tone, "
-        "dynamic pacing, natural pauses and emphasis."
+    "Confident Indian educational YouTuber": (
+        "A 27-year-old confident Indian male educational YouTuber speaking in crisp, natural Indian English, "
+        "steady mid-low pitch, articulate yet approachable, measured explanatory cadence, thoughtful pauses "
+        "before key takeaways, engaged without sounding theatrical."
     ),
-    "Custom Style Prompt": "",
+    "Calm and thoughtful storyteller": (
+        "A 30-year-old Indian male storyteller with a calm, warm, slightly deeper voice in natural Indian English, "
+        "unhurried narrative pacing, subtle emotional inflection, reflective pauses between ideas, "
+        "intimate and grounded delivery."
+    ),
+    "Energetic technology YouTuber": (
+        "A 25-year-old Indian male tech creator speaking in natural, fluent Indian English, "
+        "bright and engaged mid-range voice, brisk yet clear conversational cadence, curious upward inflection "
+        "on questions, genuine enthusiasm without overacting."
+    ),
+    "Warm motivational speaker": (
+        "A 29-year-old Indian male speaker with a warm, reassuring, resonant voice in natural Indian English, "
+        "steady grounded pacing, empathetic tone, deliberate pauses that let important points land, "
+        "sincere and encouraging without theatricality."
+    ),
+    "Casual podcast host": (
+        "A 28-year-old Indian male podcast host speaking off-the-cuff in natural Indian English, "
+        "relaxed mid-low pitch, laid-back conversational rhythm, subtle vocal smile, easygoing transitions, "
+        "sounding completely unscripted."
+    ),
+    "Custom Voice Instruction": "",
 }
 
 
@@ -49,7 +69,7 @@ MODELS: dict[str, ModelSpec] = {
         repo_id="mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
         license="Apache 2.0",
         voices=tuple(QWEN3_VOICE_PRESETS),
-        default_temperature=0.70,
+        default_temperature=0.65,
         default_top_p=0.90,
         default_top_k=50,
         default_repetition_penalty=1.05,
@@ -118,6 +138,18 @@ class NarratorEngine:
             raise RuntimeError(f"Expected {SAMPLE_RATE} Hz audio, received {model.sample_rate} Hz.")
         return model
 
+    def unload(self):
+        """Release the loaded model from memory."""
+        with self._lock:
+            self._model = None
+        import gc
+        try:
+            import mlx.core as mx
+            mx.clear_cache()
+        except Exception:
+            pass
+        gc.collect()
+
     def synthesize(
         self,
         text: str,
@@ -132,6 +164,7 @@ class NarratorEngine:
         instruct: str | None = None,
         exaggeration: float = 0.55,
         cfg_weight: float = 0.50,
+        seed: int | None = None,
     ) -> np.ndarray:
         if voice not in self.spec.voices:
             raise ValueError(f"Choose a listed voice for {self.spec.label}.")
@@ -146,6 +179,9 @@ class NarratorEngine:
             if self._model is None:
                 self._model = self._load()
             import mlx.core as mx
+
+            if seed is not None:
+                mx.random.seed(int(seed))
 
             audio = []
             try:

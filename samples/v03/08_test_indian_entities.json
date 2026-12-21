@@ -1,0 +1,17 @@
+{
+  "name": "08_test_indian_entities",
+  "gen_time_s": 7.34,
+  "audio_duration_s": 13.94,
+  "rtf": 0.527,
+  "peak_rss_gib": 3.09,
+  "mlx_peak_gib": 6.88,
+  "silence": {
+    "total_silence_pct": 11.8,
+    "pause_count_ge_100ms": 3,
+    "mean_pause_ms": 113.3,
+    "max_pause_ms": 120,
+    "peak_dbfs": -2.0
+  },
+  "failures": 0,
+  "profile": "Confident Indian educational YouTuber"
+}

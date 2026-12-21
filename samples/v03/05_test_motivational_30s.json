@@ -1,0 +1,17 @@
+{
+  "name": "05_test_motivational_30s",
+  "gen_time_s": 11.71,
+  "audio_duration_s": 24.07,
+  "rtf": 0.486,
+  "peak_rss_gib": 3.09,
+  "mlx_peak_gib": 6.91,
+  "silence": {
+    "total_silence_pct": 25.9,
+    "pause_count_ge_100ms": 13,
+    "mean_pause_ms": 389.2,
+    "max_pause_ms": 660,
+    "peak_dbfs": -2.0
+  },
+  "failures": 0,
+  "profile": "Warm motivational speaker"
+}

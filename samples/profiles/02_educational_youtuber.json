@@ -1,0 +1,25 @@
+{
+  "profile": "02_educational_youtuber",
+  "label": "Confident Indian educational YouTuber",
+  "instruct": "A 27-year-old confident Indian male educational YouTuber speaking in crisp, natural Indian English, steady mid-low pitch, articulate yet approachable, measured explanatory cadence, thoughtful pauses before key takeaways, engaged without sounding theatrical.",
+  "params": {
+    "temperature": 0.65,
+    "top_p": 0.9,
+    "top_k": 50,
+    "repetition_penalty": 1.05,
+    "max_tokens": 4096,
+    "seed": 42
+  },
+  "gen_time_s": 16.97,
+  "audio_duration_s": 32.52,
+  "rtf": 0.522,
+  "peak_rss_gib": 2.02,
+  "mlx_peak_gib": 6.52,
+  "silence": {
+    "total_silence_pct": 26.8,
+    "pause_count_ge_100ms": 18,
+    "mean_pause_ms": 377.8,
+    "max_pause_ms": 800,
+    "peak_dbfs": -2.0
+  }
+}

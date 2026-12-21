@@ -1,0 +1,17 @@
+{
+  "name": "02_context_aware",
+  "gen_time_s": 14.01,
+  "audio_duration_s": 28.54,
+  "rtf": 0.491,
+  "peak_rss_gib": 3.09,
+  "mlx_peak_gib": 6.87,
+  "silence": {
+    "total_silence_pct": 25.9,
+    "pause_count_ge_100ms": 17,
+    "mean_pause_ms": 363.5,
+    "max_pause_ms": 740,
+    "peak_dbfs": -2.0
+  },
+  "failures": 0,
+  "mode": "context_aware"
+}

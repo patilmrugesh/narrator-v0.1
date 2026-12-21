@@ -1,0 +1,17 @@
+{
+  "name": "06_test_tech_60s",
+  "gen_time_s": 17.08,
+  "audio_duration_s": 35.2,
+  "rtf": 0.485,
+  "peak_rss_gib": 3.09,
+  "mlx_peak_gib": 7.12,
+  "silence": {
+    "total_silence_pct": 16.9,
+    "pause_count_ge_100ms": 15,
+    "mean_pause_ms": 256.0,
+    "max_pause_ms": 520,
+    "peak_dbfs": -2.0
+  },
+  "failures": 0,
+  "profile": "Energetic technology YouTuber"
+}

@@ -83,6 +83,19 @@ class IntegrationTests(unittest.TestCase):
             self.assertEqual(len(app.get("download_button")), 2)
             self.assertIn("Generated in", app.caption[-1].value)
 
+    def test_preview_and_single_model_unload(self):
+        with patch.object(NarratorEngine, "synthesize", return_value=tone()) as synth, \
+             patch.object(NarratorEngine, "unload") as unload:
+            app = AppTest.from_file(str(APP)).run()
+            app.text_area[0].set_value("First sentence here. " * 20)
+            app.button[1].click().run()  # Preview opening
+            self.assertFalse(app.exception)
+            synth.assert_called_once()
+            self.assertLessEqual(len(synth.call_args.args[0]), 220)
+            app.selectbox[0].select("chatterbox").run()
+            app.button[1].click().run()
+            unload.assert_called_once()
+
     def test_error_shows_segment(self):
         with patch.object(NarratorEngine, "synthesize", side_effect=RuntimeError("out of memory")):
             app = AppTest.from_file(str(APP)).run()

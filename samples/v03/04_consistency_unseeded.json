@@ -1,0 +1,17 @@
+{
+  "name": "04_consistency_unseeded",
+  "gen_time_s": 13.63,
+  "audio_duration_s": 28.05,
+  "rtf": 0.486,
+  "peak_rss_gib": 3.09,
+  "mlx_peak_gib": 7.42,
+  "silence": {
+    "total_silence_pct": 23.7,
+    "pause_count_ge_100ms": 11,
+    "mean_pause_ms": 409.1,
+    "max_pause_ms": 880,
+    "peak_dbfs": -2.0
+  },
+  "failures": 0,
+  "mode": "paragraph_unseeded"
+}

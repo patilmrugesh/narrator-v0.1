@@ -1,0 +1,25 @@
+{
+  "profile": "01_urban_conversational",
+  "label": "Young urban Indian conversational speaker",
+  "instruct": "A 24-year-old urban Indian male speaking naturally in clean, everyday Indian English, relaxed mid-range pitch, warm conversational tone, unhurried phrasing, gentle emphasis on key words, natural micro-pauses, sounding like he is talking one-on-one to a friend.",
+  "params": {
+    "temperature": 0.65,
+    "top_p": 0.9,
+    "top_k": 50,
+    "repetition_penalty": 1.05,
+    "max_tokens": 4096,
+    "seed": 42
+  },
+  "gen_time_s": 13.64,
+  "audio_duration_s": 30.02,
+  "rtf": 0.454,
+  "peak_rss_gib": 2.02,
+  "mlx_peak_gib": 6.73,
+  "silence": {
+    "total_silence_pct": 28.6,
+    "pause_count_ge_100ms": 16,
+    "mean_pause_ms": 435.0,
+    "max_pause_ms": 820,
+    "peak_dbfs": -2.0
+  }
+}

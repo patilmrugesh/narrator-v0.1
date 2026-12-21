@@ -1,0 +1,25 @@
+{
+  "profile": "03_calm_storyteller",
+  "label": "Calm and thoughtful storyteller",
+  "instruct": "A 30-year-old Indian male storyteller with a calm, warm, slightly deeper voice in natural Indian English, unhurried narrative pacing, subtle emotional inflection, reflective pauses between ideas, intimate and grounded delivery.",
+  "params": {
+    "temperature": 0.65,
+    "top_p": 0.9,
+    "top_k": 50,
+    "repetition_penalty": 1.05,
+    "max_tokens": 4096,
+    "seed": 42
+  },
+  "gen_time_s": 16.54,
+  "audio_duration_s": 32.0,
+  "rtf": 0.517,
+  "peak_rss_gib": 2.02,
+  "mlx_peak_gib": 6.61,
+  "silence": {
+    "total_silence_pct": 29.5,
+    "pause_count_ge_100ms": 15,
+    "mean_pause_ms": 525.3,
+    "max_pause_ms": 1240,
+    "peak_dbfs": -2.0
+  }
+}

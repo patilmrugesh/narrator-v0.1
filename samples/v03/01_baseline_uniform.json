@@ -1,0 +1,17 @@
+{
+  "name": "01_baseline_uniform",
+  "gen_time_s": 14.88,
+  "audio_duration_s": 29.66,
+  "rtf": 0.501,
+  "peak_rss_gib": 3.09,
+  "mlx_peak_gib": 6.73,
+  "silence": {
+    "total_silence_pct": 27.1,
+    "pause_count_ge_100ms": 14,
+    "mean_pause_ms": 455.7,
+    "max_pause_ms": 1260,
+    "peak_dbfs": -2.0
+  },
+  "failures": 0,
+  "mode": "uniform"
+}

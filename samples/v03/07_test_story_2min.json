@@ -1,0 +1,17 @@
+{
+  "name": "07_test_story_2min",
+  "gen_time_s": 47.7,
+  "audio_duration_s": 91.08,
+  "rtf": 0.524,
+  "peak_rss_gib": 3.09,
+  "mlx_peak_gib": 7.34,
+  "silence": {
+    "total_silence_pct": 22.9,
+    "pause_count_ge_100ms": 42,
+    "mean_pause_ms": 397.1,
+    "max_pause_ms": 780,
+    "peak_dbfs": -2.0
+  },
+  "failures": 0,
+  "profile": "Calm and thoughtful storyteller"
+}

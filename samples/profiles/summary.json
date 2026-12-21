@@ -1,0 +1,152 @@
+[
+  {
+    "profile": "01_urban_conversational",
+    "label": "Young urban Indian conversational speaker",
+    "instruct": "A 24-year-old urban Indian male speaking naturally in clean, everyday Indian English, relaxed mid-range pitch, warm conversational tone, unhurried phrasing, gentle emphasis on key words, natural micro-pauses, sounding like he is talking one-on-one to a friend.",
+    "params": {
+      "temperature": 0.65,
+      "top_p": 0.9,
+      "top_k": 50,
+      "repetition_penalty": 1.05,
+      "max_tokens": 4096,
+      "seed": 42
+    },
+    "gen_time_s": 13.64,
+    "audio_duration_s": 30.02,
+    "rtf": 0.454,
+    "peak_rss_gib": 2.02,
+    "mlx_peak_gib": 6.73,
+    "silence": {
+      "total_silence_pct": 28.6,
+      "pause_count_ge_100ms": 16,
+      "mean_pause_ms": 435.0,
+      "max_pause_ms": 820,
+      "peak_dbfs": -2.0
+    }
+  },
+  {
+    "profile": "02_educational_youtuber",
+    "label": "Confident Indian educational YouTuber",
+    "instruct": "A 27-year-old confident Indian male educational YouTuber speaking in crisp, natural Indian English, steady mid-low pitch, articulate yet approachable, measured explanatory cadence, thoughtful pauses before key takeaways, engaged without sounding theatrical.",
+    "params": {
+      "temperature": 0.65,
+      "top_p": 0.9,
+      "top_k": 50,
+      "repetition_penalty": 1.05,
+      "max_tokens": 4096,
+      "seed": 42
+    },
+    "gen_time_s": 16.97,
+    "audio_duration_s": 32.52,
+    "rtf": 0.522,
+    "peak_rss_gib": 2.02,
+    "mlx_peak_gib": 6.52,
+    "silence": {
+      "total_silence_pct": 26.8,
+      "pause_count_ge_100ms": 18,
+      "mean_pause_ms": 377.8,
+      "max_pause_ms": 800,
+      "peak_dbfs": -2.0
+    }
+  },
+  {
+    "profile": "03_calm_storyteller",
+    "label": "Calm and thoughtful storyteller",
+    "instruct": "A 30-year-old Indian male storyteller with a calm, warm, slightly deeper voice in natural Indian English, unhurried narrative pacing, subtle emotional inflection, reflective pauses between ideas, intimate and grounded delivery.",
+    "params": {
+      "temperature": 0.65,
+      "top_p": 0.9,
+      "top_k": 50,
+      "repetition_penalty": 1.05,
+      "max_tokens": 4096,
+      "seed": 42
+    },
+    "gen_time_s": 16.54,
+    "audio_duration_s": 32.0,
+    "rtf": 0.517,
+    "peak_rss_gib": 2.02,
+    "mlx_peak_gib": 6.61,
+    "silence": {
+      "total_silence_pct": 29.5,
+      "pause_count_ge_100ms": 15,
+      "mean_pause_ms": 525.3,
+      "max_pause_ms": 1240,
+      "peak_dbfs": -2.0
+    }
+  },
+  {
+    "profile": "04_energetic_tech_youtuber",
+    "label": "Energetic technology YouTuber",
+    "instruct": "A 25-year-old Indian male tech creator speaking in natural, fluent Indian English, bright and engaged mid-range voice, brisk yet clear conversational cadence, curious upward inflection on questions, genuine enthusiasm without overacting.",
+    "params": {
+      "temperature": 0.65,
+      "top_p": 0.9,
+      "top_k": 50,
+      "repetition_penalty": 1.05,
+      "max_tokens": 4096,
+      "seed": 42
+    },
+    "gen_time_s": 22.72,
+    "audio_duration_s": 23.91,
+    "rtf": 0.95,
+    "peak_rss_gib": 2.02,
+    "mlx_peak_gib": 6.73,
+    "silence": {
+      "total_silence_pct": 23.4,
+      "pause_count_ge_100ms": 13,
+      "mean_pause_ms": 309.2,
+      "max_pause_ms": 700,
+      "peak_dbfs": -2.0
+    }
+  },
+  {
+    "profile": "05_warm_motivational",
+    "label": "Warm motivational speaker",
+    "instruct": "A 29-year-old Indian male speaker with a warm, reassuring, resonant voice in natural Indian English, steady grounded pacing, empathetic tone, deliberate pauses that let important points land, sincere and encouraging without theatricality.",
+    "params": {
+      "temperature": 0.65,
+      "top_p": 0.9,
+      "top_k": 50,
+      "repetition_penalty": 1.05,
+      "max_tokens": 4096,
+      "seed": 42
+    },
+    "gen_time_s": 17.13,
+    "audio_duration_s": 32.6,
+    "rtf": 0.525,
+    "peak_rss_gib": 2.02,
+    "mlx_peak_gib": 7.14,
+    "silence": {
+      "total_silence_pct": 28.2,
+      "pause_count_ge_100ms": 14,
+      "mean_pause_ms": 497.1,
+      "max_pause_ms": 1200,
+      "peak_dbfs": -2.0
+    }
+  },
+  {
+    "profile": "06_casual_podcast_host",
+    "label": "Casual podcast host",
+    "instruct": "A 28-year-old Indian male podcast host speaking off-the-cuff in natural Indian English, relaxed mid-low pitch, laid-back conversational rhythm, subtle vocal smile, easygoing transitions, sounding completely unscripted.",
+    "params": {
+      "temperature": 0.65,
+      "top_p": 0.9,
+      "top_k": 50,
+      "repetition_penalty": 1.05,
+      "max_tokens": 4096,
+      "seed": 42
+    },
+    "gen_time_s": 13.61,
+    "audio_duration_s": 28.45,
+    "rtf": 0.479,
+    "peak_rss_gib": 2.02,
+    "mlx_peak_gib": 6.78,
+    "silence": {
+      "total_silence_pct": 27.7,
+      "pause_count_ge_100ms": 15,
+      "mean_pause_ms": 440.0,
+      "max_pause_ms": 900,
+      "peak_dbfs": -2.0
+    }
+  }
+]
